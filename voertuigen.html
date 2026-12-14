@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voertuigenfabriek</title>
+<meta name="claude:search" content="Een speelse bouwplaats voor kinderen waarin je reddingsvoertuigen samenstelt uit een voorkant, midden, achterkant, onderkant en daklichten. Je kunt verven, gooien met de dobbelsteen, laten rijden, varen of vliegen, missies doen en je ontwerpen bewaren in een garage. Lijkt op een auto-ontwerper of mix-en-match speelgoedbouwer met LEGO-achtige stenen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fdf3d0,#0f2419);--ink:light-dark(#1b1b1b,#f6efd8);--card:light-dark(#fff,#173a29);--soft:light-dark(#f3e6b8,#21503a);--green:#1e6b45;--yel:#f7d117;--org:#f0582a;--blue:#1f6fd0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0}
+header{background:var(--green);color:#fff;padding:22px 16px 26px}
+header div,main{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,6vw,52px);color:var(--yel)}
+header p{margin:6px 0 0;font-size:17px;max-width:60ch}
+main{padding:20px 16px 48px;display:grid;gap:28px}
+.top{display:grid;gap:20px;align-items:start;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border-radius:18px;padding:16px;border:3px solid #1b1b1b;box-shadow:0 6px 0 #1b1b1b}
+#stage{width:100%;display:block;border-radius:12px;border:3px solid #1b1b1b;background:#bfe6ff}
+#name{font-size:clamp(28px,4.5vw,42px);margin:14px 0 4px}
+.sub{margin:0;opacity:.85}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button{font:800 16px Nunito,sans-serif;min-height:44px;padding:8px 16px;border-radius:12px;border:3px solid #1b1b1b;background:var(--yel);color:#1b1b1b;cursor:pointer;box-shadow:0 4px 0 #1b1b1b}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #1b1b1b}
+button:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+button.o{background:var(--org);color:#fff}button.g{background:var(--green);color:#fff}button.w{background:#fff}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;margin-bottom:10px}
+.row button{padding:0;font-size:20px}
+.lab{text-align:center;background:var(--soft);border-radius:12px;padding:4px 8px;line-height:1.2}
+.lab small{display:block;font-size:13px;opacity:.75}
+.lab b{font-size:17px}
+.sw{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.sw button{width:44px;padding:0;border-radius:50%}
+.sw button[aria-pressed=true]{outline:4px solid var(--blue);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.chip{background:var(--green);color:#fff;border-radius:99px;padding:3px 12px;font-weight:800;font-size:14px}
+.chip.off{background:transparent;color:inherit;border:2px dashed currentColor;opacity:.55}
+.bar{display:grid;grid-template-columns:6.5em minmax(0,1fr) 2em;gap:8px;align-items:center;font-weight:800;font-size:15px;margin:4px 0}
+.bar i{display:block;height:16px;border-radius:8px;background:var(--soft);overflow:hidden}
+.bar i span{display:block;height:100%;background:var(--org);border-radius:8px;transition:width .3s}
+h2{font-size:clamp(26px,3.6vw,36px);margin-bottom:12px}
+h3{font-size:20px;margin-bottom:6px}
+.mis{background:var(--org);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.mis p{font-size:20px;font-weight:800;margin:4px 0}
+#misRes{font-size:16px;font-weight:700}
+@media(max-width:640px){.mis{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.vc{background:var(--card);border:3px solid #1b1b1b;border-radius:14px;padding:8px;text-align:left;box-shadow:0 4px 0 #1b1b1b;display:block;width:100%;color:var(--ink)}
+.vc svg{width:100%;display:block;background:#bfe6ff;border-radius:8px}
+.vc b{display:block;font-family:"Lilita One",sans-serif;font-weight:400;font-size:19px;margin-top:6px}
+.vc span{font-weight:600;font-size:14px;opacity:.8}
+.tag{display:inline-block;background:var(--yel);color:#1b1b1b;border-radius:6px;padding:0 6px;font-size:13px;font-weight:800;margin-left:6px;vertical-align:2px}
+ul.lego{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+ul.lego li{background:var(--card);border-left:8px solid var(--green);border-radius:10px;padding:8px 12px}
+ul.lego li.new{border-color:var(--org)}
+.gar{position:relative}
+.gar .x{position:absolute;top:4px;right:4px;width:36px;min-height:36px;padding:0;background:#fff;font-size:16px;box-shadow:none}
+.empty{opacity:.75;grid-column:1/-1}
+/* animatie */
+.spin{transform-box:fill-box;transform-origin:center;animation:sp .5s linear infinite;animation-play-state:paused}
+.flame{transform-box:fill-box;transform-origin:right center;animation:fl .15s ease-in-out infinite alternate}
+.rot{transform-box:fill-box;transform-origin:center;animation:rt .6s linear infinite}
+.prop{transform-box:fill-box;transform-origin:center;animation:pr .3s linear infinite}
+.b1{animation:bl .6s steps(1) infinite}.b2{animation:bl .6s steps(1) infinite reverse}
+.scroll1{animation:mv 4s linear infinite;animation-play-state:paused}
+.spray{opacity:0}
+.go .spin,.go .scroll1{animation-play-state:running}
+.go .rot{animation-duration:.15s}
+.go .spray{opacity:1}
+.veh{transition:transform .8s ease}
+.go.fly .veh{transform:translateY(-60px)}
+.go .bob{animation:bo .4s ease-in-out infinite alternate}
+@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes fl{from{transform:scaleX(.7)}to{transform:scaleX(1.15)}}
+@keyframes rt{0%{transform:scaleX(1)}50%{transform:scaleX(.08)}100%{transform:scaleX(1)}}
+@keyframes pr{0%{transform:scaleY(1)}50%{transform:scaleY(.1)}100%{transform:scaleY(1)}}
+@keyframes bl{0%{opacity:1}50%{opacity:.25}}
+@keyframes mv{to{transform:translateX(-620px)}}
+@keyframes bo{to{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div>
+<h1>Voertuigenfabriek</h1>
+<p>Pak een voorkant, een midden en een achterkant, zet er wielen of een bootbodem onder en verzin je eigen reddingsvoertuig.</p>
+</div></header>
+<main>
+<section class="top">
+<div class="card">
+<svg id="stage" viewBox="0 0 620 300" role="img" aria-label="Jouw voertuig"></svg>
+<h2 id="name">Voertuig</h2>
+<p class="sub" id="what"></p>
+<div class="btns">
+<button class="o" id="dice">Dobbelsteen</button>
+<button id="drive">Rijden!</button>
+<button class="w" id="honk">Toeter</button>
+<button class="g" id="save">Bewaar in garage</button>
+</div>
+</div>
+<div class="card">
+<h3>Kies de stukken</h3>
+<div id="rows"></div>
+<h3>Verf</h3>
+<div class="sw" id="paint"></div>
+<h3>Dit kan hij</h3>
+<div class="chips" id="chips"></div>
+<div id="bars"></div>
+</div>
+</section>
+
+<section class="card mis">
+<div>
+<h3>Missie</h3>
+<p id="misT"></p>
+<div id="misRes"></div>
+</div>
+<div class="btns" style="margin:0">
+<button id="misGo">Op missie!</button>
+<button class="w" id="misNew">Andere missie</button>
+</div>
+</section>
+
+<section>
+<h2>Bouw het met je echte LEGO</h2>
+<ul class="lego" id="lego"></ul>
+</section>
+
+<section>
+<h2>Uit de foto</h2>
+<div class="grid" id="photo"></div>
+</section>
+
+<section>
+<h2>Nieuw verzonnen</h2>
+<div class="grid" id="ideas"></div>
+</section>
+
+<section>
+<h2>Mijn garage</h2>
+<div class="grid" id="garage"></div>
+</section>
+</main>
+
+<script>
+{
+const ck=(x,y,n,s=14)=>{let r='';for(let i=0;i<n;i++)r+=`<rect x="${x+i*s}" y="${y}" width="${s}" height="${s}" fill="${i%2?'#1f6fd0':'#f4e04d'}"/>`;return r};
+const st=(x1,x2,y,f)=>{let s='';for(let x=x1+6;x<=x2-14;x+=18)s+=`<rect x="${x}" y="${y-6}" width="11" height="6" rx="1.5" fill="${f}"/>`;return s};
+const star=(x,y)=>`<g transform="translate(${x} ${y})"><circle r="14" fill="#fff"/><path d="M-3-10h6v6.5l5.6-3.2 3 5.2-5.6 3.2 5.6 3.2-3 5.2-5.6-3.2V10h-6V3.7l-5.6 3.2-3-5.2 5.6-3.2-5.6-3.2 3-5.2L-3-3.5z" fill="#1f6fd0" stroke="none"/></g>`;
+const wheel=(x,y=222,r=30)=>`<g class="spin"><circle cx="${x}" cy="${y}" r="${r}" fill="#222"/><circle cx="${x}" cy="${y}" r="${r*.43}" fill="#9aa0a6"/><path d="M${x-r*.43} ${y}h${r*.86}M${x} ${y-r*.43}v${r*.86}" stroke="#555"/></g>`;
+
+const F=[
+{id:'ambu',n:'Ambulance-neus',syl:'Ambu',d:'#f4e04d',tags:['zorgen'],s:[2,1,3],src:1,h:'De gele neus met het groene raampje (middelste voertuig).',
+ g:p=>`<path d="M400 100H505Q572 112 586 172V200H400Z" fill="${p}"/><path d="M512 110Q552 120 566 150H518Z" fill="#a8e6b8"/>${ck(400,168,6)}${star(462,134)}<rect x="574" y="178" width="12" height="10" fill="#fff6a0"/>${st(400,500,100,p)}`},
+{id:'truck',n:'Truckcabine',syl:'Truck',d:'#f2f2f2',tags:['trekken'],s:[2,3,1],src:1,h:'De witte truckcabine (linkse voertuig).',
+ g:p=>`<rect x="400" y="78" width="150" height="122" rx="6" fill="${p}"/><rect x="470" y="92" width="66" height="48" rx="6" fill="#bfe3ff"/><path d="M460 94V182" fill="none"/><rect x="446" y="146" width="10" height="5" fill="#555"/><rect x="538" y="156" width="16" height="14" fill="#ffe680"/><rect x="396" y="184" width="164" height="16" rx="4" fill="#9aa0a6"/><rect x="418" y="64" width="24" height="14" rx="4" fill="#ffa21f"/>${st(450,550,78,p)}`},
+{id:'hover',n:'Hovercraft-cockpit',syl:'Hover',d:'#f0582a',tags:[],s:[3,1,2],src:1,h:'De oranje cockpit met het doorzichtige kapje (rechtse voertuig).',
+ g:p=>`<path d="M400 200V112Q402 86 436 84H472Q556 94 586 188V200Z" fill="${p}"/><path d="M438 86Q494 46 550 106H442Z" fill="#cdefff" opacity=".9"/><rect x="400" y="160" width="168" height="12" fill="#fff"/><circle cx="452" cy="132" r="12" fill="#fff"/><circle cx="452" cy="132" r="6" fill="#1f6fd0"/>`},
+{id:'raket',n:'Raketneus',syl:'Raket',d:'#d62f2f',tags:[],s:[4,1,0],src:0,h:'Maak een punt met schuine stenen en zet er een rond raampje in.',
+ g:p=>`<path d="M400 100H486L592 150L486 200H400Z" fill="${p}"/><path d="M540 126L592 150L540 174Z" fill="#fff"/><circle cx="462" cy="142" r="17" fill="#cdefff"/><circle cx="462" cy="142" r="9" fill="#fff" opacity=".6" stroke="none"/>${st(400,486,100,p)}`},
+{id:'haai',n:'Haaienbek',syl:'Haai',d:'#8d9aa6',tags:['bijten'],s:[3,2,0],src:0,h:'Grijze stenen, witte tandjes van schuine plaatjes en een groot oog.',
+ g:p=>`<path d="M400 100Q526 84 594 166Q566 202 400 200Z" fill="${p}"/><path d="M470 174L590 168Q570 196 470 194Z" fill="#fff"/><path d="M478 175l8 10 8-10 8 10 8-10 8 10 8-10 8 10 8-10 8 10 8-10 8 10 8-10" fill="none" stroke-width="2"/><circle cx="522" cy="128" r="11" fill="#fff"/><circle cx="526" cy="128" r="5.5" fill="#111"/><path d="M444 120q-8 20 0 40M456 120q-8 20 0 40" fill="none"/>`},
+{id:'brand',n:'Brandweercabine',syl:'Brand',d:'#d62f2f',tags:['blussen'],s:[2,2,2],src:0,h:'Een rode cabine met een ladder van grijze plaatjes op het dak.',
+ g:p=>`<rect x="380" y="64" width="150" height="12" fill="#ddd"/><path d="M398 64v12M416 64v12M434 64v12M452 64v12M470 64v12M488 64v12M506 64v12" fill="none"/><rect x="400" y="80" width="150" height="120" rx="6" fill="${p}"/><rect x="470" y="94" width="66" height="46" rx="6" fill="#bfe3ff"/><rect x="400" y="168" width="150" height="10" fill="#fff"/><rect x="538" y="150" width="16" height="14" fill="#ffe680"/>`},
+{id:'poli',n:'Politieneus',syl:'Poli',d:'#f2f2f2',tags:['boeven'],s:[3,1,2],src:0,h:'Een witte neus met een blauwe streep. Schrijf POLITIE op een sticker.',
+ g:p=>`<path d="M400 100H490Q540 100 562 140L588 150V200H400Z" fill="${p}"/><path d="M494 108Q530 108 548 140H494Z" fill="#bfe3ff"/><rect x="400" y="158" width="188" height="16" fill="#1f4fbf"/><rect x="400" y="174" width="188" height="6" fill="#ff8a1f"/><text x="412" y="150" font-family="Nunito,sans-serif" font-weight="800" font-size="16" fill="#1f4fbf" stroke="none">POLITIE</text>${st(400,490,100,p)}`}
+];
+const M=[
+{id:'blik',n:'Bliksemblok',syl:'flits',d:'#f0582a',tags:['stroom'],s:[2,2,1],src:1,h:'Het groen-oranje stuk met de bliksem (middelste voertuig).',
+ g:p=>`<rect x="220" y="100" width="180" height="50" fill="#1e6b45"/><rect x="220" y="150" width="180" height="50" fill="${p}"/><path d="M280 150V200M340 150V200" fill="none"/><path d="M328 106L352 144H304Z" fill="#fff"/><path d="M331 114l-9 17h8l-4 10 11-17h-8z" fill="#1e6b45" stroke="none"/>${st(220,400,100,'#1e6b45')}`},
+{id:'zorg',n:'Ambulanceblok',syl:'zorg',d:'#f4e04d',tags:['zorgen'],s:[1,1,3],src:1,h:'Het gele stuk met geel-blauwe blokjes en het sterretje.',
+ g:p=>`<rect x="220" y="100" width="180" height="100" fill="${p}"/>${ck(220,160,12,15)}<rect x="240" y="112" width="52" height="32" rx="4" fill="#a8e6b8"/>${star(350,130)}${st(220,400,100,p)}`},
+{id:'nacht',n:'Zwart blokjesstuk',syl:'nacht',d:'#222',tags:[],s:[2,2,1],src:1,h:'Het zwarte stuk met de geel-blauwe blokjes (rechtse voertuig).',
+ g:p=>`<rect x="220" y="100" width="180" height="100" fill="${p}"/>${ck(220,140,12,15)}<path d="M300 160V198" fill="none" stroke="#666"/><rect x="236" y="110" width="40" height="22" rx="4" fill="#5a6b80"/>${st(220,400,100,p)}`},
+{id:'blus',n:'Slangenrol',syl:'blus',d:'#d62f2f',tags:['blussen'],s:[1,2,2],src:0,h:'Rode stenen met een witte rol voor de brandslang.',
+ g:p=>`<rect x="220" y="100" width="180" height="100" fill="${p}"/><circle cx="300" cy="142" r="30" fill="#fff"/><circle cx="300" cy="142" r="20" fill="none" stroke="#d62f2f" stroke-width="6"/><circle cx="300" cy="142" r="6" fill="#999"/><rect x="220" y="180" width="180" height="8" fill="#fff"/>${st(220,400,100,p)}`},
+{id:'laad',n:'Laadbak met kratten',syl:'sjouw',d:'#7a7f86',tags:['trekken'],s:[0,4,1],src:0,h:'Een platte bak met bruine kratjes erop.',
+ g:p=>`<rect x="220" y="174" width="180" height="26" fill="${p}"/><rect x="232" y="118" width="58" height="56" fill="#c98a3c"/><path d="M232 118l58 56M290 118l-58 56" fill="none"/><rect x="298" y="134" width="44" height="40" fill="#d9a050"/><rect x="348" y="104" width="44" height="70" fill="#c98a3c"/><path d="M348 140h44" fill="none"/>`},
+{id:'tank',n:'Watertank',syl:'water',d:'#f2f2f2',tags:['blussen'],s:[0,3,1],src:0,h:'Een liggende ronde tank met een rode streep.',
+ g:p=>`<rect x="220" y="180" width="180" height="20" fill="#333"/><rect x="224" y="102" width="172" height="78" rx="38" fill="${p}"/><rect x="226" y="132" width="168" height="12" fill="#d62f2f"/><text x="276" y="172" font-family="Nunito,sans-serif" font-weight="800" font-size="16" fill="#1f6fd0" stroke="none">WATER</text>`},
+{id:'ijs',n:'IJsjeswinkel',syl:'ijs',d:'#ff8fc8',tags:['ijsjes'],s:[1,0,3],src:0,h:'Roze stenen, een loket en ijsjes van ronde plaatjes.',
+ g:p=>`<rect x="220" y="100" width="180" height="100" fill="${p}"/><rect x="236" y="120" width="96" height="44" rx="4" fill="#fff3d6"/><path d="M232 120l12-12 12 12 12-12 12 12 12-12 12 12 12-12 12 12" fill="#fff"/><path d="M356 150L370 188L384 150Z" fill="#e0a45a"/><circle cx="364" cy="142" r="10" fill="#fff"/><circle cx="378" cy="142" r="10" fill="#8b4a2b"/><circle cx="371" cy="130" r="9" fill="#ff5c9a"/>`}
+];
+const B=[
+{id:'turbo',n:'Turbine',syl:'turbo',d:'#e9e9e9',tags:[],s:[4,1,0],src:1,h:'De grote grijze turbine (linkse voertuig).',
+ g:p=>`<path d="M140 108H220V200H140Z" fill="#2a2a2a"/><circle cx="100" cy="150" r="58" fill="${p}"/><circle cx="100" cy="150" r="42" fill="#2a2a2a"/><g class="spin"><path d="M100 112v76M62 150h76M73 123l54 54M127 123l-54 54" stroke="#999" stroke-width="7"/></g><circle cx="100" cy="150" r="9" fill="#ccc"/>`},
+{id:'kopter',n:'Helikopterstaart',syl:'kopter',d:'#1e1e1e',tags:[],s:[1,0,1],src:1,h:'De zwarte staart met de hoge vin (rechtse voertuig).',
+ g:p=>`<path d="M220 100L90 136V158L220 200Z" fill="${p}"/><path d="M92 146L44 54H76L126 140Z" fill="${p}"/>${ck(176,140,3,14)}<circle cx="54" cy="60" r="6" fill="#e23"/>`},
+{id:'trekker',n:'Truckachterkant',syl:'trekker',d:'#1e6b45',tags:['trekken'],s:[1,3,1],src:1,h:'De groene achterkant met de dikke wielen (middelste voertuig).',
+ g:p=>`<rect x="60" y="100" width="160" height="100" fill="${p}"/><path d="M140 104V196" fill="none"/><rect x="56" y="120" width="10" height="20" fill="#e23"/><rect x="56" y="166" width="10" height="12" fill="#ffa21f"/><rect x="60" y="186" width="160" height="8" fill="#fff"/>${st(60,220,100,p)}`},
+{id:'jet',n:'Raketmotor',syl:'jet',d:'#d62f2f',tags:['vliegen'],s:[5,1,0],src:0,h:'Een grijze kegel met oranje en gele vlammetjes.',
+ g:p=>`<path d="M220 100L186 72H166L196 112Z" fill="${p}"/><path d="M220 200L186 228H166L196 188Z" fill="${p}"/><path d="M220 106L168 122V178L220 194Z" fill="#9aa0a6"/><g class="flame"><path d="M168 126Q84 150 168 174Z" fill="#ff9a1f"/><path d="M168 136Q118 150 168 164Z" fill="#ffe14d" stroke="none"/></g>`},
+{id:'boot',n:'Bootschroef',syl:'boot',d:'#f0582a',tags:['varen'],s:[2,1,1],src:0,h:'Een ronde achterkant met een propeller.',
+ g:p=>`<path d="M220 100H130Q86 100 86 150Q86 200 130 200H220Z" fill="${p}"/><rect x="90" y="140" width="130" height="12" fill="#fff"/><rect x="56" y="146" width="32" height="8" fill="#777"/><g class="prop"><ellipse cx="58" cy="150" rx="9" ry="36" fill="#c0c4c8"/></g>`},
+{id:'vlieger',n:'Vliegtuigstaart',syl:'vlieger',d:'#f2f2f2',tags:['vliegen'],s:[3,0,1],src:0,h:'Een vliegtuigstaart met kleine vleugeltjes.',
+ g:p=>`<path d="M220 100L84 124V168L220 200Z" fill="${p}"/><path d="M90 126L62 50H94L142 118Z" fill="${p}"/><path d="M210 154H120L98 168H204Z" fill="#cfd4d9"/><circle cx="196" cy="130" r="6" fill="#bfe3ff"/><circle cx="174" cy="134" r="6" fill="#bfe3ff"/><circle cx="152" cy="138" r="6" fill="#bfe3ff"/>`}
+];
+const O=[
+{id:'wiel',n:'Grote wielen',syl:'',tags:['rijden'],s:[2,2,0],src:1,h:'Grote wielen, zoals onder de truck en het middelste voertuig.',sc:'weg',
+ g:()=>`<rect x="60" y="194" width="510" height="14" fill="#333"/>${wheel(130)}${wheel(300)}${wheel(500)}`},
+{id:'rok',n:'Hovercraftrok',syl:'',tags:['rijden','varen'],s:[3,1,0],src:1,h:'De zwarte rubberen rand van de hovercraft (rechtse voertuig).',sc:'water',
+ g:()=>`<path d="M50 196H580Q606 222 580 250H50Q24 222 50 196Z" fill="#1e1e1e"/><rect x="70" y="204" width="490" height="6" fill="#666" stroke="none"/>`},
+{id:'boot',n:'Bootbodem',syl:'',tags:['varen'],s:[2,1,0],src:1,h:'De oranje-witte bootbodem (linkse voertuig).',sc:'water',
+ g:()=>`<path d="M44 196H596L566 248H84Z" fill="#f0582a"/><rect x="50" y="204" width="540" height="10" fill="#fff"/>`},
+{id:'land',n:'Landingswieltjes',syl:'',tags:['rijden'],s:[1,0,0],src:1,h:'De kleine landingswieltjes (middelste en rechtse voertuig).',sc:'weg',
+ g:()=>`<rect x="146" y="198" width="8" height="30" fill="#9aa0a6"/><rect x="476" y="198" width="8" height="30" fill="#9aa0a6"/>${wheel(150,236,14)}${wheel(480,236,14)}`},
+{id:'ski',n:'Ski\'s',syl:'',tags:['sneeuw'],s:[2,1,0],src:0,h:'Twee lange platte stenen als ski, met de punt omhoog.',sc:'sneeuw',
+ g:()=>`<rect x="146" y="198" width="10" height="36" fill="#9aa0a6"/><rect x="456" y="198" width="10" height="36" fill="#9aa0a6"/><path d="M70 238H540Q584 238 594 212" fill="none" stroke="#c22" stroke-width="10" stroke-linecap="round"/>`},
+{id:'rups',n:'Rupsbanden',syl:'',tags:['rijden','sneeuw','modder'],s:[1,4,0],src:0,h:'Een rij kleine wieltjes met een zwarte band eromheen.',sc:'modder',
+ g:()=>`<rect x="70" y="200" width="490" height="50" rx="25" fill="#222"/>${[100,170,240,310,380,450,530].map(x=>wheel(x,225,15)).join('')}<rect x="64" y="196" width="502" height="58" rx="29" fill="none" stroke="#555" stroke-width="6" stroke-dasharray="10 8"/>`}
+];
+const T=[
+{id:'zwaai',n:'Zwaailichten',tags:[],s:[1,0,2],src:0,h:'Een blauw en een oranje doorzichtig steentje.',
+ g:()=>`<rect x="286" y="88" width="48" height="12" fill="#222"/><rect class="b1" x="288" y="70" width="20" height="18" rx="5" fill="#2f7bff"/><rect class="b2" x="312" y="70" width="20" height="18" rx="5" fill="#ff8a1f"/>`},
+{id:'kanon',n:'Waterkanon',tags:['blussen'],s:[0,1,2],src:1,h:'Het grijze kanon met het zwarte rek (middelste voertuig).',
+ g:()=>`<rect x="288" y="84" width="44" height="16" fill="#555"/><rect x="294" y="64" width="32" height="22" rx="4" fill="#9aa0a6"/><rect x="322" y="66" width="62" height="12" rx="4" fill="#777" transform="rotate(-16 322 72)"/><g class="spray" stroke="none" fill="#5ab4ff"><circle cx="404" cy="44" r="6"/><circle cx="424" cy="38" r="5"/><circle cx="446" cy="36" r="6"/><circle cx="468" cy="40" r="5"/><circle cx="490" cy="48" r="6"/></g>`},
+{id:'rotor',n:'Rotor',tags:['vliegen'],s:[2,0,1],src:0,h:'Een lange zwarte staaf op een paaltje.',
+ g:()=>`<rect x="304" y="72" width="12" height="28" fill="#444"/><rect x="294" y="64" width="32" height="10" rx="3" fill="#666"/><g class="rot"><rect x="120" y="58" width="380" height="7" rx="3" fill="#333"/></g>`},
+{id:'radar',n:'Radar',tags:['zoeken'],s:[0,0,2],src:0,h:'Een schoteltje op een paaltje.',
+ g:()=>`<rect x="306" y="76" width="8" height="24" fill="#555"/><path d="M278 52Q310 92 344 54Z" fill="#e9e9e9"/><circle cx="311" cy="62" r="4" fill="#e23"/>`},
+{id:'lamp',n:'Zoeklicht',tags:['zoeken'],s:[0,0,2],src:0,h:'Een lamp vooraan op het dak.',
+ g:()=>`<path d="M330 82L610 36V150L330 98Z" fill="#fff59a" opacity=".35" stroke="none"/><rect x="296" y="80" width="32" height="20" rx="3" fill="#444"/><circle cx="328" cy="90" r="9" fill="#fff7b0"/>`},
+{id:'niks',n:'Niks',tags:[],s:[0,0,0],src:0,h:'Niks op het dak.',g:()=>''}
+];
+const P=[null,'#f4e04d','#f0582a','#1e6b45','#f2f2f2','#d62f2f','#1f6fd0','#222','#ff8fc8','#8a4fd1'];
+const C=[['f','Voorkant',F],['m','Midden',M],['b','Achterkant',B],['o','Onderkant',O],['t','Op het dak',T]];
+const ABL={rijden:'Rijdt',varen:'Vaart',vliegen:'Vliegt',sneeuw:'Kan in de sneeuw',modder:'Kan door modder',blussen:'Blust brand',zorgen:'Helpt zieken',trekken:'Trekt zwaar',zoeken:'Zoekt',ijsjes:'Deelt ijsjes uit',stroom:'Maakt stroom',boeven:'Vangt boeven',bijten:'Bijt'};
+const MIS=[
+['Een poes zit vast boven in een hoge boom.',['vliegen']],
+['Er is brand in de bakkerij!',['blussen']],
+['Opa is gevallen met de fiets en heeft hulp nodig.',['zorgen']],
+['Een eendje is verdwaald midden op het meer.',['varen','vliegen']],
+['Op de berg is een skiër haar handschoen kwijt.',['sneeuw','vliegen']],
+['Het is superwarm op het schoolplein.',['ijsjes']],
+['Een tractor staat vast in de modder.',['modder','trekken']],
+['De lantaarnpalen zijn uit en het is pikkedonker.',['stroom','zoeken']],
+['Een dief rent weg met de taart van de bakker!',['boeven']],
+['Er moeten cadeautjes naar het eiland in de zee.',['varen','vliegen']],
+['Een hond is weggelopen in het grote bos.',['zoeken']],
+['De brug is kapot en iemand moet snel naar het ziekenhuis.',['vliegen','varen']],
+['Een walvis kan niet terug naar de zee.',['trekken','varen']],
+['De kerstboom op het plein staat in brand!',['blussen']]
+];
+const PHOTO=[
+{name:'Turbo-Truck',k:{f:'truck',m:'nacht',b:'turbo',o:'boot',t:'zwaai'}},
+{name:'Bliksem-Ambulance',k:{f:'ambu',m:'blik',b:'trekker',o:'wiel',t:'kanon'}},
+{name:'Hover-Kopter',k:{f:'hover',m:'nacht',b:'kopter',o:'rok',t:'niks'}}
+];
+const IDEAS=[
+{name:'Haaienboot',k:{f:'haai',m:'nacht',b:'boot',o:'boot',t:'radar'}},
+{name:'Raket-Ambulance',k:{f:'ambu',m:'zorg',b:'jet',o:'land',t:'zwaai'}},
+{name:'Sneeuwredder',k:{f:'truck',m:'zorg',b:'trekker',o:'ski',t:'lamp'},p:'#d62f2f'},
+{name:'Brandweerkopter',k:{f:'brand',m:'tank',b:'kopter',o:'land',t:'rotor'}},
+{name:'IJsjesexpress',k:{f:'hover',m:'ijs',b:'vlieger',o:'wiel',t:'zwaai'},p:'#ff8fc8'},
+{name:'Moddermonster',k:{f:'raket',m:'laad',b:'turbo',o:'rups',t:'kanon'},p:'#1e6b45'},
+{name:'Politieboot',k:{f:'poli',m:'nacht',b:'boot',o:'rok',t:'zwaai'}},
+{name:'Nachtvlieger',k:{f:'raket',m:'nacht',b:'vlieger',o:'land',t:'lamp'},p:'#8a4fd1'}
+];
+
+let cur={f:0,m:0,b:0,o:0,t:0,p:0},mis=0,busy=false;
+const $=id=>document.getElementById(id);
+const parts=c=>C.map(([k,,L])=>L[c[k]]);
+const fromKeys=x=>{const c={p:x.p?Math.max(0,P.indexOf(x.p)):0};for(const[k,,L]of C)c[k]=Math.max(0,L.findIndex(q=>q.id===x.k[k]));return c};
+const toKeys=c=>{const k={};for(const[q,,L]of C)k[q]=L[c[q]].id;return{k,p:P[c.p]}};
+const tags=c=>new Set(parts(c).flatMap(q=>q.tags));
+const nameOf=c=>{const[f,m,b]=parts(c);return f.syl+'-'+m.syl+b.syl+' '+((c.f*7+c.m*5+c.b*3+c.o*11+c.t*13+c.p*17)%90+10)};
+const scene=c=>O[c.o].sc;
+
+function body(c){
+  const pc=P[c.p];const[f,m,b,o,t]=parts(c);
+  return `<g stroke="#1b1b1b" stroke-width="2.5" stroke-linejoin="round">${b.g(pc||b.d)}${m.g(pc||m.d)}${f.g(pc||f.d)}${o.g()}${t.g()}</g>`;
+}
+function bg(sc){
+  const sky={weg:'#bfe6ff',water:'#c6ecff',sneeuw:'#dfe9f5',modder:'#cfe8ff'}[sc];
+  const cl=x=>`<g fill="#fff"><ellipse cx="${x}" cy="40" rx="34" ry="14"/><ellipse cx="${x+26}" cy="32" rx="24" ry="14"/></g>`;
+  let far='',gr='';
+  for(const o of [0,620]){
+    far+=cl(80+o)+cl(400+o);
+    if(sc==='weg')far+=`<rect x="${200+o}" y="190" width="70" height="62" fill="#f0582a"/><path d="M${194+o} 192L${235+o} 160L${276+o} 192Z" fill="#8b3a1e"/><rect x="${222+o}" y="214" width="22" height="38" fill="#6b3a1e"/><rect x="${470+o}" y="200" width="10" height="52" fill="#7a4a24"/><circle cx="${475+o}" cy="190" r="28" fill="#2e8b57"/>`,gr+=[40,170,300,430,560].map(x=>`<rect x="${x+o}" y="272" width="60" height="7" fill="#fff"/>`).join('');
+    if(sc==='water')far+=`<path d="M${300+o} 252L${340+o} 214L${380+o} 252Z" fill="#2e8b57"/><rect x="${520+o}" y="212" width="12" height="40" fill="#fff"/><rect x="${520+o}" y="212" width="12" height="10" fill="#e23"/>`,gr+=`<path d="M${o} 268q20-10 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#9fd6ff" stroke-width="4"/>`;
+    if(sc==='sneeuw')far+=`<path d="M${120+o} 252L${210+o} 150L${300+o} 252Z" fill="#a8b8cc"/><path d="M${185+o} 180L${210+o} 150L${235+o} 180Z" fill="#fff"/><path d="M${440+o} 252L${470+o} 196L${500+o} 252Z" fill="#2e6b4a"/>`,gr+=`<circle cx="${100+o}" cy="276" r="4" fill="#cfe0f2"/><circle cx="${380+o}" cy="284" r="5" fill="#cfe0f2"/>`;
+    if(sc==='modder')far+=`<rect x="${380+o}" y="200" width="10" height="52" fill="#7a4a24"/><circle cx="${385+o}" cy="188" r="30" fill="#4c8b3a"/><rect x="${120+o}" y="230" width="4" height="22" fill="#6b4423"/><rect x="${160+o}" y="230" width="4" height="22" fill="#6b4423"/><rect x="${100+o}" y="234" width="84" height="5" fill="#8a5a2c"/>`,gr+=`<ellipse cx="${150+o}" cy="276" rx="50" ry="8" fill="#4f3018"/><ellipse cx="${450+o}" cy="286" rx="60" ry="7" fill="#4f3018"/>`;
+  }
+  const ground={weg:'#5b5f66',water:'#2b7fd1',sneeuw:'#f6f9ff',modder:'#7a4f2a'}[sc];
+  return `<rect width="620" height="300" fill="${sky}"/><g class="scroll1">${far}</g><rect y="250" width="620" height="50" fill="${ground}"/><g class="scroll1">${gr}</g>`;
+}
+function mini(c){return `<svg viewBox="0 0 620 300" aria-hidden="true">${bg(scene(c))}<g transform="translate(0 0)">${body(c)}</g></svg>`}
+
+function draw(){
+  const t=tags(cur);
+  $('stage').innerHTML=bg(scene(cur))+`<g class="veh"><g class="bob">${body(cur)}</g></g>`;
+  $('stage').classList.toggle('fly',t.has('vliegen'));
+  $('name').textContent=nameOf(cur);
+  const[f,m,b,o,tp]=parts(cur);
+  $('what').textContent=`${f.n} + ${m.n} + ${b.n}, op ${o.n.toLowerCase()}`+(tp.id==='niks'?'.':`, met ${tp.n.toLowerCase()}.`);
+  $('rows').innerHTML=C.map(([k,lab,L])=>`<div class="row"><button data-c="${k}" data-d="-1" aria-label="Vorige ${lab}">◀</button><div class="lab"><small>${lab}</small><b>${L[cur[k]].n}</b></div><button data-c="${k}" data-d="1" aria-label="Volgende ${lab}">▶</button></div>`).join('');
+  $('paint').innerHTML=P.map((c,i)=>`<button data-p="${i}" aria-pressed="${cur.p===i}" aria-label="${c?'Verf':'Originele kleuren'}" style="background:${c||'conic-gradient(#f4e04d 0 25%,#f0582a 0 50%,#1e6b45 0 75%,#1f6fd0 0)'}"></button>`).join('');
+  $('chips').innerHTML=Object.keys(ABL).filter(a=>t.has(a)).map(a=>`<span class="chip">${ABL[a]}</span>`).join('')||'<span class="chip off">Nog niks bijzonders</span>';
+  const s=[0,0,0];parts(cur).forEach(q=>q.s.forEach((v,i)=>s[i]+=v));
+  $('bars').innerHTML=['Snelheid','Kracht','Hulp'].map((n,i)=>{const v=Math.min(10,s[i]);return `<div class="bar">${n}<i><span style="width:${v*10}%"></span></i><b>${v}</b></div>`}).join('');
+  $('lego').innerHTML=parts(cur).filter(q=>q.id!=='niks').map((q,i)=>`<li class="${q.src?'':'new'}"><b>${['Voorkant','Midden','Achterkant','Onderkant','Dak'][i]}: ${q.n}</b>${q.src?'<span class="tag">heb je al</span>':'<span class="tag">zelf bouwen</span>'}<br>${q.h}</li>`).join('');
+  showMis();
+}
+function showMis(){
+  const[t,need]=MIS[mis];const ok=need.some(n=>tags(cur).has(n));
+  $('misT').textContent=t;
+  $('misRes').textContent=ok?'Jouw voertuig kan dit! Druk op Op missie!':'Nog niet. Je voertuig moet dit kunnen: '+need.map(n=>ABL[n].toLowerCase()).join(' of ')+'.';
+}
+function go(ms,done){
+  if(busy)return;busy=true;$('stage').classList.add('go');
+  setTimeout(()=>{$('stage').classList.remove('go');busy=false;done&&done()},ms);
+}
+let ac;
+function honk(){
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();[0,.28].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=d?330:392;g.gain.setValueAtTime(.12,ac.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d+.25);o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.26)})}catch(e){}
+}
+const card=(x,i,src,del)=>{const c=fromKeys(x);return `<div class="${del?'gar':''}"><button class="vc" data-src="${src}" data-i="${i}">${mini(c)}<b></b><span>${parts(c).slice(0,3).map(q=>q.n).join(' + ')}</span></button>${del?`<button class="x" data-del="${i}" aria-label="Weggooien">✕</button>`:''}</div>`};
+function fill(el,list,src,del){
+  $(el).innerHTML=list.length?list.map((x,i)=>card(x,i,src,del)).join(''):'<p class="empty">Nog leeg. Bouw iets en druk op Bewaar in garage.</p>';
+  $(el).querySelectorAll('.vc b').forEach((b,i)=>b.textContent=list[i].name||nameOf(fromKeys(list[i])));
+}
+const KEY='voertuigenfabriek-garage';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return []}};
+const store=g=>{try{localStorage.setItem(KEY,JSON.stringify(g))}catch(e){}};
+function garage(){fill('garage',load(),'g',true)}
+const lists={ph:PHOTO,id:IDEAS,g:null};
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.c){const L=C.find(x=>x[0]===b.dataset.c)[2];cur[b.dataset.c]=(cur[b.dataset.c]+ +b.dataset.d+L.length)%L.length;draw();return}
+  if(b.dataset.p){cur.p=+b.dataset.p;draw();return}
+  if(b.dataset.del){const g=load();g.splice(+b.dataset.del,1);store(g);garage();return}
+  if(b.dataset.src){const L=lists[b.dataset.src]||load();cur=fromKeys(L[+b.dataset.i]);draw();$('stage').scrollIntoView({behavior:'smooth',block:'center'});return}
+});
+$('dice').onclick=()=>{for(const[k,,L]of C)cur[k]=Math.floor(Math.random()*L.length);cur.p=Math.random()<.35?1+Math.floor(Math.random()*(P.length-1)):0;draw()};
+$('drive').onclick=()=>{honk();go(3000)};
+$('honk').onclick=honk;
+$('save').onclick=()=>{const g=load();const x=toKeys(cur);x.name=nameOf(cur);g.unshift(x);store(g.slice(0,40));garage();$('save').textContent='Bewaard!';setTimeout(()=>$('save').textContent='Bewaar in garage',1400)};
+$('misNew').onclick=()=>{mis=(mis+1+Math.floor(Math.random()*(MIS.length-1)))%MIS.length;showMis()};
+$('misGo').onclick=()=>{const ok=MIS[mis][1].some(n=>tags(cur).has(n));$('misRes').textContent='Onderweg...';go(3000,()=>{$('misRes').textContent=ok?'Missie gelukt! Goed gebouwd!':'Oei, dat lukte niet. Bouw je voertuig om en probeer het nog eens.'})};
+
+cur=fromKeys(PHOTO[1]);mis=Math.floor(Math.random()*MIS.length);
+fill('photo',PHOTO,'ph');fill('ideas',IDEAS,'id');garage();draw();
+}
+</script>
+</body>
+</html>
